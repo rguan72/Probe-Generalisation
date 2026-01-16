@@ -33,7 +33,7 @@ MAX_INPUT_LENGTH = 500
 MAX_INPUTS = 3000
 
 # Model configuration
-MODEL_NAME = "EleutherAI/pythia-2.8b-deduped"
+MODEL_NAME = "EleutherAI/pythia-2.8b"
 GENERATION_TEMPERATURE = 1.0
 MAX_NEW_TOKENS = 200
 BATCH_SIZE = 100
