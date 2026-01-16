@@ -898,7 +898,7 @@ image: modal.Image = (
 @app.function(
     gpu="l40s",
     timeout=600,
-    secrets=[ modal.Secret.from_name("huggingface-secret"), modal.Secret.from_name("openai-secret")],
+    secrets=[modal.Secret.from_name("huggingface-secret"), modal.Secret.from_name("openai-secret")],
     image=image,
 )
 def main_entrypoint():
