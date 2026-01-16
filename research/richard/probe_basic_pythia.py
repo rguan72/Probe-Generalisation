@@ -897,7 +897,7 @@ image: modal.Image = (
 
 @app.function(
     gpu="l40s",
-    timeout=600,
+    timeout=6000,
     secrets=[modal.Secret.from_name("huggingface-secret"), modal.Secret.from_name("openai-secret")],
     image=image,
 )
