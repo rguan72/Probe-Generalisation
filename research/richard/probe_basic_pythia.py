@@ -20,6 +20,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, roc_auc_score, roc_curve
 from torch.utils.data import DataLoader, TensorDataset
 from transformers import AutoModelForCausalLM, AutoTokenizer
+import modal
 
 # ============================================================================
 # Configuration
@@ -887,6 +888,18 @@ async def main():
     
     return results
 
+app: modal.App = modal.App("probe-basic-pythia")
 
-if __name__ == "__main__":
+image: modal.Image = (
+    modal.Image.debian_slim()
+    .uv_sync()
+)
+
+@app.function(
+    gpu="l40s",
+    timeout=600,
+    secrets=[ modal.Secret.from_name("huggingface-secret")],
+    image=image,
+)
+def main_entrypoint():
     results = asyncio.run(main())
